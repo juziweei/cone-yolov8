@@ -1,0 +1,54 @@
+yolo_cone_detector:
+  ros__parameters:
+    # Temporary preview profile for RViz: maximize visible boxes.
+    model_path: models/best.pt
+    inference_imgsz: 640
+    conf_threshold: 0.10
+
+    # Keep the preview permissive. The stable candidate config keeps the
+    # temporal gate and ROI crop; this preview lowers the rescue threshold,
+    # removes temporal friction, and freezes after the first non-empty frame.
+    low_conf_gate_enabled: true
+    low_conf_candidate_min_conf: 0.05
+    low_conf_min_area_px: 10.0
+    low_conf_stable_frames: 1
+    low_conf_match_dist_px: 40.0
+    low_conf_log_interval: 0
+    freeze_on_first_detection: true
+
+    image_topic: /camera1/image_raw
+    image_queue_depth: 1
+    use_compressed: false
+
+    roi_crop_enabled: false
+    roi_x_min_ratio: 0.0
+    roi_x_max_ratio: 1.0
+    roi_y_min_ratio: 0.0
+    roi_y_max_ratio: 1.0
+
+    max_fps: 30.0
+
+    publish_debug_image: true
+    debug_image_every_n: 1
+
+    enable_hsv_check: false
+    hsv_override_label: false
+    hsv_override_cone_color: false
+    hsv_check_every_n: 999999
+    hsv_log_interval: 50
+    hsv_draw_mismatch: false
+
+    detect_log_interval: 20
+    latency_log_interval: 30
+    latency_warn_ms: 0.0
+
+    hsv_s_min: 60
+    hsv_v_min: 50
+    hsv_red_h1_low: 0
+    hsv_red_h1_high: 10
+    hsv_red_h2_low: 160
+    hsv_red_h2_high: 179
+    hsv_yellow_low: 18
+    hsv_yellow_high: 38
+    hsv_blue_low: 100
+    hsv_blue_high: 130

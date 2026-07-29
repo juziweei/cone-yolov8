@@ -1,0 +1,8 @@
+ultralytics==8.4.7
+opencv-python
+torch==2.0.1
+torchvision==0.15.2
+torchaudio==2.0.2
+numpy<2
+matplotlib<3.8
+pyyaml>=6,<7

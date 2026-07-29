@@ -1,0 +1,9 @@
+train: ../data/cone_detection_last_v4_balanced/images/train
+val: ../data/cone_detection_last_v4_balanced/images/val
+
+nc: 4
+names:
+  0: BLUE
+  1: RED
+  2: YELLOW_BIG
+  3: YELLOW_SMALL

@@ -1,0 +1,96 @@
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.agents/
+.codex
+.codex/
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# =========================
+# Logs / Temp
+# =========================
+*.log
+logs/
+tmp/
+*.bak
+
+# =========================
+# ROS2 (colcon)
+# =========================
+build/
+install/
+log/
+
+# =========================
+# YOLO / Training outputs
+# =========================
+runs/
+delivery/
+external/
+相机对比/
+
+# =========================
+# Datasets / Large files (建议不上传仓库)
+# 按你实际情况保留/删除
+# =========================
+data/
+dataset/
+datasets/
+rosbag/
+rosbags_vendor/
+audit_images/
+frame*_review/
+*_review/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.bag
+*.db3
+*.mcap
+
+# =========================
+# Model weights / exported engines (通常很大)
+# =========================
+*.pt
+*.pth
+*.onnx
+*.engine
+*.cache
+
+# =========================
+# Images/videos (若是大批量数据，建议忽略)
+# 如需上传少量示例图，可以删除这一段
+# =========================
+*.mp4
+*.avi
+*.mov
+
+# Site-specific remote automation may contain hostnames, users, and paths.
+scripts/run_orin_conf_grid.sh
+scripts/run_orin_forensics.sh

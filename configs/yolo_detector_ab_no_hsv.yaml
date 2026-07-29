@@ -1,0 +1,32 @@
+yolo_cone_detector:
+  ros__parameters:
+    model_path: models/best.pt
+    inference_imgsz: 640
+    conf_threshold: 0.5
+    image_topic: /camera1/image_raw
+    use_compressed: false
+
+    max_fps: 30.0
+
+    publish_debug_image: true
+    debug_image_every_n: 1
+
+    enable_hsv_check: false
+    hsv_override_label: false
+    hsv_override_cone_color: false
+    hsv_check_every_n: 999999
+    hsv_log_interval: 50
+    hsv_draw_mismatch: false
+
+    detect_log_interval: 20
+
+    hsv_s_min: 60
+    hsv_v_min: 50
+    hsv_red_h1_low: 0
+    hsv_red_h1_high: 10
+    hsv_red_h2_low: 160
+    hsv_red_h2_high: 179
+    hsv_yellow_low: 18
+    hsv_yellow_high: 38
+    hsv_blue_low: 100
+    hsv_blue_high: 130

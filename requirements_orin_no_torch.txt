@@ -1,0 +1,8 @@
+# Jetson/Orin note:
+# Do NOT run `pip install -r requirements.txt` if it overwrites torch.
+# Keep the preinstalled torch/torchvision/torchaudio from JetPack.
+#
+# If ultralytics is missing, run exactly:
+#   python3 -m pip install --user --no-deps ultralytics==8.4.7
+#
+# If other pure-Python packages are missing, install them one-by-one manually.
