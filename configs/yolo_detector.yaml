@@ -1,0 +1,84 @@
+yolo_cone_detector:
+  ros__parameters:
+    # ===== Model & IO =====
+    # Resolve from the workspace directory: cd <cone_ws> before ros2 run.
+    model_path: models/best.pt
+    inference_imgsz: 640
+    conf_threshold: 0.25
+    # ===== Low-confidence rescue gate =====
+    # Run model with lower infer threshold, but only publish low-conf boxes
+    # when they pass area + temporal stability checks.
+    low_conf_gate_enabled: true
+    low_conf_candidate_min_conf: 0.15
+    low_conf_min_area_px: 50.0
+    low_conf_stable_frames: 2
+    low_conf_match_dist_px: 40.0
+    # Only BLUE/RED benefited consistently; rescuing every class hurt precision.
+    low_conf_rescue_class_names:
+      - BLUE
+      - RED
+    # 0 disables periodic rescue logs.
+    low_conf_log_interval: 0
+
+    # Raw image example:
+    #   image_topic: /camera1/image_raw
+    #   use_compressed: false
+    #
+    # Compressed image example (this rosbag has /camera1/image_compressed):
+    #   image_topic: /camera1/image_compressed
+    #   use_compressed: true
+    image_topic: /camera1/image_raw
+    # Keep the realtime detector from building a backlog on old frames.
+    image_queue_depth: 1
+    use_compressed: false
+
+    # ===== Inference ROI crop (normalized ratios on full image) =====
+    # Example for front-view road-only crop:
+    #   roi_crop_enabled: true
+    #   roi_x_min_ratio: 0.0
+    #   roi_x_max_ratio: 1.0
+    #   roi_y_min_ratio: 0.30
+    #   roi_y_max_ratio: 1.0
+    roi_crop_enabled: true
+    roi_x_min_ratio: 0.0
+    roi_x_max_ratio: 1.0
+    roi_y_min_ratio: 0.30
+    roi_y_max_ratio: 1.0
+
+    # ===== Frequency control (output upper bound) =====
+    # Actual publish rate ~= min(input_rate, max_fps, inference_speed)
+    max_fps: 30.0
+
+    # ===== Debug image (can be expensive) =====
+    publish_debug_image: false
+    debug_image_every_n: 1
+
+    # ===== HSV check (optional, can be expensive) =====
+    enable_hsv_check: false
+    hsv_override_label: false
+    hsv_override_cone_color: false
+    hsv_check_every_n: 999999
+    hsv_log_interval: 50
+    hsv_draw_mismatch: false
+
+    # ===== Logging =====
+    # 0 = log every time there is detection
+    # Use 20 in normal runs to avoid heavy logging overhead.
+    detect_log_interval: 50
+    # Pipeline latency from callback start to publish /yolo/cones.
+    # 0 disables periodic latency logging.
+    latency_log_interval: 100
+    # Warn if single-frame latency exceeds this threshold (ms); 0 disables warning.
+    latency_warn_ms: 0.0
+
+    # ===== HSV thresholds =====
+    hsv_s_min: 60
+    hsv_v_min: 50
+    hsv_red_h1_low: 0
+    hsv_red_h1_high: 10
+    hsv_red_h2_low: 160
+    hsv_red_h2_high: 179
+    hsv_yellow_low: 18
+    hsv_yellow_high: 38
+    hsv_blue_low: 100
+    hsv_blue_high: 130
