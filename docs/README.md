@@ -2,11 +2,12 @@
 
 ## 当前权威文档
 
-1. `PROJECT_STATUS_CN.md`：项目审查结论、当前基线、风险与选定方案。
-2. `TRAINING_V4_CN.md`：H20 服务器续训、评估、部署参数和验收门槛。
-3. 根目录 `README.md`：项目唯一快速入口。
-4. `configs/README.md`：配置文件状态。
-5. `scripts/README.md`：脚本分类。
+1. 根目录 `README.md`：项目快速入口和代码功能总览。
+2. `CODE_GUIDE_CN.md`：从数据接入到 ROS2/Orin 部署的完整代码导读。
+3. `PROJECT_STATUS_CN.md`：项目审查结论、当前基线、风险与选定方案。
+4. `TRAINING_V4_CN.md`：H20 服务器续训、评估、部署参数和验收门槛。
+5. `configs/README.md`：配置文件状态。
+6. `scripts/README.md`：逐个脚本的用途、输入和输出索引。
 
 ## 历史参考文档
 

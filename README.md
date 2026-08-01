@@ -13,6 +13,19 @@
 
 不要从文件名猜测主线。项目状态、训练方案和历史文件用途统一以 `docs/` 下的文档为准。
 
+## 代码功能总览
+
+| 工作区块 | 主要代码 | 解决的问题 | 主要产出 |
+| --- | --- | --- | --- |
+| 数据接入 | `bag_to_yolo.py`、`prepare_roboflow_export.py` | 从 rosbag/人工标注结果生成 YOLO 数据 | 图片、标签、准备报告 |
+| 数据划分与检查 | `split_dataset.py`、`validate_dataset.py` | 防止连续帧泄漏并检查标签质量 | train/val 数据集、`cone.yaml` |
+| 模型训练 | `train_yolov8n.py`、`train_h20_finetune.sh` | 训练或续训 YOLOv8 | `runs/.../weights/best.pt` |
+| 离线评估 | `eval_detection_by_class.py`、`compare_eval_reports.py` | 按类别和尺寸比较模型 | JSON 指标与 A/B 结论 |
+| ROS2 在线推理 | `src/cone_detector/` | 从相机图像生成锥桶检测消息 | `/yolo/cones`、debug 图 |
+| Orin/rosbag 验收 | `orin_validate.sh`、`run_detector_ab_bag.sh` | 检查设备性能和真实序列效果 | 频率、延迟、错误和对比报告 |
+
+第一次阅读建议先看 [`docs/CODE_GUIDE_CN.md`](docs/CODE_GUIDE_CN.md)，其中按“数据 → 划分 → 训练 → 评估 → ROS2 → Orin”解释了每块代码的输入、输出和推荐命令。逐个脚本反查用途时看 [`scripts/README.md`](scripts/README.md)。
+
 ## 目录
 
 ```text
@@ -92,6 +105,7 @@ ros2 run cone_detector yolo_detector --ros-args \
 
 ## 文档入口
 
+- `docs/CODE_GUIDE_CN.md`：按端到端流程解释各代码区块、数据契约和阅读顺序。
 - `docs/PROJECT_STATUS_CN.md`：当前状态、审查结论与技术方案。
 - `docs/TRAINING_V4_CN.md`：H20 续训、评估和验收步骤。
 - `docs/README.md`：当前与历史文档索引。
